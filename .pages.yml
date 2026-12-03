@@ -1,0 +1,60 @@
+media:
+  input: assets/images/uploads
+  output: /assets/images/uploads
+
+content:
+  - name: termine
+    label: Termine
+    type: file
+    path: data/termine.json
+    list: true
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: uhrzeit
+        label: Uhrzeit
+        type: string
+        description: "z. B. 18:30 Uhr oder 10:00 bis 12:00 Uhr"
+      - name: ort
+        label: Ort
+        type: string
+        description: "Leer lassen, wenn der Termin in der Praxis stattfindet"
+      - name: beschreibung
+        label: Beschreibung
+        type: text
+      - name: anmeldelink
+        label: Anmeldelink
+        type: string
+        description: "Webadresse oder E-Mail-Adresse. Leer lassen, dann erscheint 'Platz anfragen'"
+
+  - name: beitraege
+    label: Beiträge
+    type: file
+    path: data/beitraege.json
+    list: true
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: bild
+        label: Bild
+        type: image
+      - name: text
+        label: Text
+        type: text
+        description: "Leerzeile zwischen zwei Absätzen"
