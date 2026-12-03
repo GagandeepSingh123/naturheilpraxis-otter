@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://naturheilpraxis-otter.de/assets/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="css/otter.css?v=14" as="style">
-<link rel="stylesheet" href="css/otter.css?v=14">
+<link rel="preload" href="css/otter.css?v=15" as="style">
+<link rel="stylesheet" href="css/otter.css?v=15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,6 +68,7 @@
       <li><a href="coaching.html">Coaching</a></li>
       <li><a href="ueber-mich.html">Vita</a></li>
       <li><a href="ablauf.html">Ablauf &amp; FAQ</a></li>
+      <li><a href="aktuelles.html">Aktuelles</a></li>
       <li><a href="kontakt.html">Kontakt</a></li>
     </ul>
     <div class="nav-cta">
@@ -216,6 +217,21 @@
   </div>
 </section>
 
+<!-- ================= AKTUELLES (aus data/*.json, nur sichtbar wenn Inhalte da sind) ================= -->
+<section class="section aktuelles-teaser" id="aktuelles-teaser" aria-labelledby="aktuelles-titel" hidden style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Aktuelles</p>
+      <h2 id="aktuelles-titel">Termine &amp; Neuigkeiten</h2>
+    </div>
+    <div class="teaser-inhalt"></div>
+    <div class="btn-row" style="margin-top:2rem">
+      <a class="btn btn--ghost" href="aktuelles.html">Alle Termine &amp; Beiträge
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CTA + KONTAKT TEASER ================= -->
 <section class="section" aria-labelledby="cta-titel">
   <div class="wrap">
@@ -252,6 +268,7 @@
           <li><a href="coaching.html">Coaching</a></li>
           <li><a href="ueber-mich.html">Vita</a></li>
           <li><a href="ablauf.html">Ablauf &amp; FAQ</a></li>
+          <li><a href="aktuelles.html">Aktuelles</a></li>
         </ul>
       </div>
       <div>
@@ -281,5 +298,6 @@
 </footer>
 
 <script src="js/otter.js?v=3" defer></script>
+<script src="js/aktuelles.js?v=1" defer></script>
 </body>
 </html>
