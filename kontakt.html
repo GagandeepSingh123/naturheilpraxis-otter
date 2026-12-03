@@ -97,14 +97,10 @@
       <div class="contact-card">
         <h2 style="font-size:1.4rem;margin-bottom:.3rem">Terminanfrage senden</h2>
         <p style="color:var(--muted);font-size:.96rem">Mit <span style="color:var(--bordeaux)">*</span> markierte Felder sind Pflichtfelder.</p>
-        <!-- E-Mail-Versand über Web3Forms – funktioniert auf jedem statischen Host.
-             AKTIVIEREN (einmalig): auf https://web3forms.com die Praxis-E-Mail
-             (info@naturheilpraxis-otter.de) eintragen, den per Mail zugeschickten
-             Access Key kopieren und unten bei value="DEIN-WEB3FORMS-ACCESS-KEY" einsetzen.
-             Solange der Platzhalter steht, greift automatisch der mailto-Fallback. -->
+        <!-- E-Mail-Versand über Web3Forms. Der Access Key ist öffentlich, das ist so vorgesehen.
+             Empfänger-Adresse wird im Web3Forms-Dashboard verwaltet. -->
         <form id="kontaktformular" data-backend="web3forms" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <!-- [[BITTE ERGÄNZEN: Web3Forms Access Key hier einsetzen]] -->
-          <input type="hidden" name="access_key" value="DEIN-WEB3FORMS-ACCESS-KEY">
+          <input type="hidden" name="access_key" value="8791fac5-9728-432c-8e29-477e8b4d3e41">
           <input type="hidden" name="subject" value="Neue Terminanfrage über die Website">
           <input type="hidden" name="from_name" value="Website Naturheilpraxis Otter">
           <!-- Honeypot gegen Spam-Bots – für Menschen unsichtbar, bitte nicht entfernen -->
@@ -138,21 +134,33 @@
   </div>
 </section>
 
-<!-- Karte (Google Maps, direkt eingebettet) -->
+<!-- Karte (Google Maps, Zwei-Klick-Lösung: lädt erst nach Einwilligung) -->
 <section class="section" style="padding-top:0" id="karte" aria-labelledby="karte-titel">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">Anfahrt</p><h2 id="karte-titel">Standort in Aschaffenburg</h2></div>
-    <div class="map-embed reveal" style="padding:0;display:block">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2566.457831838296!2d9.162101077960385!3d49.965272071503634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd4872b2f400b9%3A0x175869181ab50b63!2swolfgang%20otter%20heilpraktiker!5e0!3m2!1sde!2sde!4v1793294958751!5m2!1sde!2sde"
-              width="600" height="450" style="border:0;width:100%;height:450px;display:block"
-              allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-              title="Anfahrt Naturheilpraxis Otter, Alois-Grimm-Str. 22, Aschaffenburg"></iframe>
+    <div class="map-embed reveal" id="map-embed">
+      <div class="map-inner">
+        <div class="m-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c5-4.5 7-8 7-11a7 7 0 1 0-14 0c0 3 2 6.5 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <p style="margin-bottom:.4rem"><strong>Alois-Grimm-Str. 22, 63743 Aschaffenburg</strong></p>
+        <p style="color:var(--muted);font-size:.92rem">Beim Laden der Karte werden Daten (u. a. Ihre IP-Adresse) an Google übertragen. Mehr dazu in der <a href="datenschutz.html#karten">Datenschutzerklärung</a>.</p>
+        <button class="btn btn--sm" type="button" id="map-load">Karte laden</button>
+      </div>
     </div>
     <div class="btn-row" style="justify-content:center;margin-top:1.2rem">
       <a class="btn btn--ghost btn--sm" href="https://maps.google.com/?q=Alois-Grimm-Stra%C3%9Fe+22,+63743+Aschaffenburg" target="_blank" rel="noopener">In Google Maps öffnen</a>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var btn=document.getElementById('map-load'), box=document.getElementById('map-embed');
+  if(!btn||!box) return;
+  btn.addEventListener('click',function(){
+    box.style.padding='0'; box.style.display='block';
+    box.innerHTML='<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2566.457831838296!2d9.162101077960385!3d49.965272071503634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd4872b2f400b9%3A0x175869181ab50b63!2swolfgang%20otter%20heilpraktiker!5e0!3m2!1sde!2sde!4v1793294958751!5m2!1sde!2sde" width="600" height="450" style="border:0;width:100%;height:450px;display:block" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Anfahrt Naturheilpraxis Otter, Alois-Grimm-Str. 22, Aschaffenburg"></iframe>';
+  });
+})();
+</script>
 
 </main>
 
